@@ -2,8 +2,10 @@ const express = require('express');
 const app = express();
 const port = 5000;
 
+require('dotenv').config(); // 최상단으로 이동
+
 const mongoose = require('mongoose');
-mongoose.connect('mongodb+srv://admin:rudeodud1234@cluster1.uemut1f.mongodb.net/')
+mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('MongoDB connected...'))
   .catch(err => console.log(err));
 
